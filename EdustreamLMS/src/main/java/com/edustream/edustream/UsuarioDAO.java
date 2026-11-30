@@ -1,15 +1,6 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 
-/**
- *
- * @author maikel
- */
 package com.edustream.edustream;
 
-import com.edustream.edustream.Conexion;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -32,12 +23,22 @@ public class UsuarioDAO {
 
             if (rs.next()) {
 
-                Usuario usuario = new Usuario();
+                String rol = rs.getString("rol");
+
+                Usuario usuario;
+
+                if (rol.equalsIgnoreCase("ESTUDIANTE")) {
+                    usuario = new Estudiante();
+                } else if (rol.equalsIgnoreCase("PROFESOR")) {
+                    usuario = new Profesor();
+                } else {
+                    throw new SQLException("Tipo de usuario no reconocido");
+                }
 
                 usuario.setId(rs.getInt("id_usuario"));
                 usuario.setNombre(rs.getString("nombre"));
                 usuario.setEmail(rs.getString("email"));
-                usuario.setRol(rs.getString("rol"));
+                usuario.setRol(rol);
 
                 return usuario;
             }
@@ -61,12 +62,22 @@ public class UsuarioDAO {
 
             while (rs.next()) {
 
-                Usuario usuario = new Usuario();
+                String rol = rs.getString("rol");
+
+                Usuario usuario;
+
+                if (rol.equalsIgnoreCase("ESTUDIANTE")) {
+                    usuario = new Estudiante();
+                } else if (rol.equalsIgnoreCase("PROFESOR")) {
+                    usuario = new Profesor();
+                } else {
+                    throw new SQLException("Tipo de usuario no reconocido");
+                }
 
                 usuario.setId(rs.getInt("id_usuario"));
                 usuario.setNombre(rs.getString("nombre"));
                 usuario.setEmail(rs.getString("email"));
-                usuario.setRol(rs.getString("rol"));
+                usuario.setRol(rol);
 
                 lista.add(usuario);
             }
