@@ -7,12 +7,12 @@ import com.edustream.edustream.Usuario;
 
 public class Seguridad {
 
-    // Verifica si ya existe una sesion activa
+    // Verifica si existe una sesion activa
     public boolean verificarSesion(Sesion sesion) {
 
         if (sesion == null || !sesion.sesionActiva()) {
 
-            System.out.println("Debes de iniciar sesion.");
+            MensajesError.sesionNoActiva();
 
             return false;
         }
@@ -20,7 +20,7 @@ public class Seguridad {
         return true;
     }
 
-    // Verifica si es profesor el usuario
+    // Verifica que el usuario sea profesor
     public boolean permitirProfesor(Sesion sesion) {
 
         if (!verificarSesion(sesion)) {
@@ -33,10 +33,12 @@ public class Seguridad {
             return true;
         }
 
+        MensajesError.accesoDenegado();
+
         return false;
     }
 
-    // Verifica si el usuario es estudiante
+    // Verifica que el usuario sea estudiante
     public boolean permitirEstudiante(Sesion sesion) {
 
         if (!verificarSesion(sesion)) {
@@ -49,29 +51,67 @@ public class Seguridad {
             return true;
         }
 
+        MensajesError.accesoDenegado();
+
         return false;
     }
 
-    // Verifica que el ussuario es el mismo
+    // Verifica que el usuario sea el mismo de la sesion
     public boolean verificarUsuario(Sesion sesion, Usuario usuario) {
 
-        return verificarSesion(sesion)
-                && usuario != null
+        if (!verificarSesion(sesion)) {
+
+            return false;
+        }
+
+        if (usuario != null
                 && sesion.getUsuario_que_logueamos() == usuario
-                && (permitirProfesor(sesion) || permitirEstudiante(sesion));
+                && (usuario instanceof Profesor
+                || usuario instanceof Estudiante)) {
+
+            return true;
+        }
+
+        MensajesError.accesoDenegado();
+
+        return false;
     }
 
-    // Verifica si el curso  pertenezca al profesor
+    // Verifica que el curso si pertenezca al profesor
     public boolean permitirCursoProfesor(Sesion sesion, int idProfesor) {
 
-        return permitirProfesor(sesion)
-                && sesion.getUsuario_que_logueamos().getId() == idProfesor;
+        if (!permitirProfesor(sesion)) {
+
+            return false;
+        }
+
+        if (sesion.getUsuario_que_logueamos().getId() == idProfesor) {
+
+            return true;
+        }
+
+        MensajesError.accesoDenegado();
+
+        return false;
     }
 
-    // Verifica que el estudiante realice por si mismo la matricula
+    // Verifica que el estudiante realice si mismo su propia matricula 
+    
     public boolean permitirMatricula(Sesion sesion, int idEstudiante) {
 
-        return permitirEstudiante(sesion)
-                && sesion.getUsuario_que_logueamos().getId() == idEstudiante;
+        if (!permitirEstudiante(sesion)) {
+
+            return false;
+        }
+
+        if (sesion.getUsuario_que_logueamos().getId() == idEstudiante) {
+
+            return true;
+        }
+
+        MensajesError.accesoDenegado();
+
+        return false;
     }
 }
+
