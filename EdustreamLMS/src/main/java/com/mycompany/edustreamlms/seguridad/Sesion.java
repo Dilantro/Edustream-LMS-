@@ -1,29 +1,33 @@
+
 package com.mycompany.edustreamlms.seguridad;
 
 import com.edustream.edustream.Usuario;
 
 public class Sesion {
 
-  //Aca debemos cambiar el Usuario que vamos hacer el Log in en la siguiente linea , debo hablarlo con los compas
-    private Usuario Usuario_que_logueamos;
+    private static Usuario Usuario_que_logueamos;
 
+    // Guarda el usuario que inicio sesion
     public void iniciarSesion(Usuario usuario) {
 
         Usuario_que_logueamos = usuario;
 
         System.out.println("Sesion iniciada correctamente.");
     }
-//Aca tambien igual
+
+    // Obtiene el usuario que tiene la sesion iniciada
     public Usuario getUsuario_que_logueamos() {
-//Aca tambien
+
         return Usuario_que_logueamos;
     }
 
+    // Comprueba si existe una sesion activa
     public boolean sesionActiva() {
-//Also
+
         return Usuario_que_logueamos != null;
     }
 
+    // Cierra la sesion del usuario
     public void cerrarSesion() {
 
         Usuario_que_logueamos = null;
